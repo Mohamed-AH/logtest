@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const app = express();
 const port = process.env.PORT || 8080;
 
@@ -8,9 +9,8 @@ setInterval(() => {
   console.log(`Log #${count} at ${new Date().toISOString()}`);
 }, 1000);
 
-app.get('/', (req, res) => {
-  res.send('<h1>Fly.io Log Test</h1><p>Check your logs for streaming output.</p>');
-});
+// Serve static files (like index.html) from current dir
+app.use(express.static(__dirname));
 
 app.listen(port, () => {
   console.log(`Test app running on port ${port}`);
